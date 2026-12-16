@@ -7,12 +7,12 @@ name: Aholo3D
 version: "1.2.5"
 region: international
 plugin_id: aholo3d-intl
-package: https://raw.githubusercontent.com/manycore-research/Aholo-Lux3D/994edd42222739e802047fe99be3cbf1d65e6045/packages/1.2.5/intl/package.zip
-sha256: "6da0fa50101d2f8bcadb04f8414410e71003ea0d852cd0df61a1236f503c9cca"
+package: https://raw.githubusercontent.com/manycore-research/Aholo-Lux3D/8c620b273088b08fceea47883d5e2c5158767815/packages/1.2.5/intl/package.zip
+sha256: "ca8f151e5041c1625054027ec5cd38c906397f516c10dd21039a6ced044e59fe"
 skills:
   - skills/aholo3d-create/
   - skills/aholo3d-setup/
-build: "dc0fed96da5f14ce094bd8866e922199e5b3f6053f066d9b91445373731ddd7d"
+build: "e7985acaedbf6070d0f10962381a8c32b892d24145bc5680ef1574551d2abc34"
 mcp:
   name: aholo3d-intl
   transport: streamable-http
@@ -49,8 +49,10 @@ If only one component is supported, install that component and report the limita
 
 ## 3. Sign in and finish
 
-Follow `aholo3d-setup` in the current conversation. If it is not yet discoverable, read its installed SKILL.md directly. Skip any steps already completed by the host. Reuse valid authorization. If sign-in is required, start host-managed OAuth and let the user authorize in the browser. Never ask for tokens in chat. If the host cannot report status, leave it unconfirmed without forcing another login.
+Follow `aholo3d-setup` in the current conversation. If it is not yet discoverable, read its installed SKILL.md directly. Skip any steps already completed by the host. Reuse valid authorization. If sign-in is required, reuse any active host-managed OAuth flow or start one if none is active. Never ask for tokens in chat.
 
-Verify only the installed files, configured endpoint and available host status. Stop there. Do not query balances, call business tools, upload assets, install runtime dependencies, launch another session, restart the host or ask the user to do so. Do not write custom verification scripts. Defer account checks to the first task that needs them.
+If OAuth starts, including automatically during MCP registration, immediately share the authorization link or browser instructions in a progress update. Keep the current session open and wait on the same host operation until success, failure, expiry or user cancellation. A single poll timeout is not expiry. While pending, continue waiting without starting another login or sending a final reply. If the host cannot continue waiting, report authorization as pending and explain the limitation.
+
+Only the host can confirm authorization. If no flow is active and status is unknown, report it as unconfirmed without forcing another login. Finish by checking only the installed files, configured endpoint and available host status. Do not query balances, call business tools, upload assets, install runtime dependencies, launch another session, restart the host or ask the user to do so. Do not write custom verification scripts. Defer account checks to the first task that needs them.
 
 If both Skills, MCP and OAuth are confirmed, say “Aholo3D is installed and connected. Describe a model or upload a reference image to get started.” Otherwise report what is installed and any pending authorization or unsupported capability.
