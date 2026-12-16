@@ -1,26 +1,64 @@
 # Install Aholo3D International
 
-Act only on an explicit installation request. Install Common Skill 1.2.6 for International accounts for acceptance testing. Install the local Skill only. Connect MCP on first use. Do not submit tasks, upload assets or spend credits during setup.
+Install Aholo3D for the current user, connect their International account and verify access. Do not upload assets, create tasks or spend credits during setup.
 
-1. Identify the host's supported Skill directory and scope. Use Python 3.10–3.14. Check existing `aholo3d` and `aholo-lux3d` installations for region, version and local edits. Both editions share a directory. Ask before resolving conflicts and preserve credentials, settings and task history.
-2. Download all four files below into one temporary directory under their original names. Check the scripts and ZIP against the SHA-256 values below before execution. Check the ZIP sidecar too. Stop on any mismatch.
+| Item | Value |
+| --- | --- |
+| Version | `1.2.5` |
+| Package | `https://raw.githubusercontent.com/manycore-research/Aholo-Lux3D/fbb0c0e587bab95a754d9ee7c2fcf18e9195def5/packages/1.2.5/intl/package.zip` |
+| SHA-256 | `4996e1e341cd1c82f3fe16a0f0a25bd2302598062c5dcca789bc9b8b4f73adbc` |
+| Plugin ID / MCP server | `aholo3d-intl` |
+| Skill | `aholo3d` |
+| MCP endpoint | `https://api.aholo.ai/lux3d-mcp/mcp` |
 
-- [install_common_skill.py](https://raw.githubusercontent.com/manycore-research/Aholo-Lux3D/403edc158d039917b343bc2873629f46a7c88e83/scripts/install_common_skill.py)
-- [common_skill_update.py](https://raw.githubusercontent.com/manycore-research/Aholo-Lux3D/403edc158d039917b343bc2873629f46a7c88e83/scripts/common_skill_update.py)
-- [Aholo3D-intl-1.2.6.zip](https://raw.githubusercontent.com/manycore-research/Aholo-Lux3D/403edc158d039917b343bc2873629f46a7c88e83/dist/common/history/1.2.6/regional-candidates/intl/Aholo3D-intl-1.2.6.zip)
-- [Aholo3D-intl-1.2.6.zip.sha256](https://raw.githubusercontent.com/manycore-research/Aholo-Lux3D/403edc158d039917b343bc2873629f46a7c88e83/dist/common/history/1.2.6/regional-candidates/intl/Aholo3D-intl-1.2.6.zip.sha256)
+## 1. Check the current installation
 
-```text
-928cb5fa64880a9e715e5be0183131005f44bfacff8d8844b120d43f07458d3c  install_common_skill.py
-93c68853ed03e0e1b01b31344e80777e2df0fe655a2bcbec71d569cf1af1ed2b  common_skill_update.py
-281e869571704a8d40f4068b162badcf4ac148c3ce7d0386a9de4dd81fec15f4  Aholo3D-intl-1.2.6.zip
-```
+Inspect installed plugins, Skills and MCP connections. Both editions use the Skill name `aholo3d`, so check the actual endpoint.
 
-3. Run the command from the temporary directory. Replace the directory argument with the absolute path of the host's Skill parent directory. Pass `--invite-code` only if explicitly supplied by the user. Never echo the code.
+- If the same version and region are fully installed, skip to step 4. Reuse matching connections and valid authorization.
+- If you find the China edition, the legacy dual-region plugin, a name conflict or local edits, explain the impact and ask before replacing anything. Never transfer credentials between regions.
+- Before upgrading, back up affected files and settings. Preserve unrelated configuration and avoid automatic downgrades.
+
+## 2. Download and verify the package
+
+Download the ZIP over HTTPS from the URL above. Verify its SHA-256 before extracting it into a temporary directory. Reject absolute paths and entries that escape the extraction directory.
+
+Check that the root `plugin.json` matches the plugin ID and version above, that `mcp.json` lists only the specified server and endpoint, and that `skills/aholo3d/SKILL.md` exists. If any check fails, stop without running bundled scripts.
+
+## 3. Choose one installation method
+
+If the host supports installing Agent Plugins 1.0.0 from a directory with Skills and remote OAuth MCP, use its native installer on the extracted package root. Then skip to step 4.
+
+Otherwise, follow the instructions for your host below. Copy the complete `skills/aholo3d/` directory, including scripts, references and assets. Run the add command only if the connection is missing.
+
+### Codex
+
+Install the Skill at `~/.agents/skills/aholo3d/`. Check existing connections with `codex mcp list`.
 
 ```sh
-python3 -B install_common_skill.py --archive "Aholo3D-intl-1.2.6.zip" --skills-dir "/absolute/path/to/skills"
+codex mcp add aholo3d-intl --url https://api.aholo.ai/lux3d-mcp/mcp
 ```
 
-4. Check the receipt for version `1.2.6` and region `international`. Confirm `aholo3d/SKILL.md` exists. Reload if needed and report the path and actual discovery status, including any pending steps.
-5. On first use, reuse the Streamable HTTP connection matching `https://api.aholo.ai/lux3d-mcp/mcp` exactly. If absent, register it as `aholo3d-intl`. Stop on a conflicting name. Use host-managed OAuth and verify the account with a read-only balance check.
+If sign-in is needed, run `codex mcp login aholo3d-intl`.
+
+### Claude Code
+
+Install the Skill at `~/.claude/skills/aholo3d/`. Check existing connections with `claude mcp list`.
+
+```sh
+claude mcp add --transport http --scope user aholo3d-intl https://api.aholo.ai/lux3d-mcp/mcp
+```
+
+Use `/mcp` to sign in if needed.
+
+### Other hosts
+
+Confirm support for personal Skills, Streamable HTTP and OAuth before making changes. Follow the host documentation to install the Skill and register the MCP server with the name and URL above. If a required capability is missing, explain the limitation and stop.
+
+## 4. Verify and report
+
+Reload the host if needed. Confirm discovery of the `aholo3d` Skill and the `aholo3d-intl` server. If authorization is required, guide the user through International sign-in in the browser. Let the host manage OAuth, requesting `get_user_info` when needed. Never ask for tokens in chat.
+
+Call the read-only `get_account_balance` tool through `aholo3d-intl` only. The user can repeat this check by asking “What is my Aholo3D account balance?”
+
+Report the version, region, installation scope and verification result. Identify any pending sign-in or restart. If installation fails, roll back only changes from this attempt and report anything that could not be restored.
