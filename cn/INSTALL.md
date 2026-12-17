@@ -7,12 +7,12 @@ name: Aholo3D
 version: "1.2.5"
 region: cn
 plugin_id: aholo3d-cn
-package: https://raw.githubusercontent.com/manycore-research/Aholo-Lux3D/8c620b273088b08fceea47883d5e2c5158767815/packages/1.2.5/cn/package.zip
-sha256: "79c9c88074dae2bd7f801e809184494f9ee64cc0a1edd540e01ae251e3249e95"
+package: https://raw.githubusercontent.com/manycore-research/Aholo-Lux3D/72b88d36c2d60f89f872d86a4341da40027989d5/packages/1.2.5/cn/package.zip
+sha256: "7063a155f42b5156cba8edb0a2be27fe6b157086dd43ba3cbaed798d27cfcf7f"
 skills:
   - skills/aholo3d-create/
   - skills/aholo3d-setup/
-build: "ad7a3a84b73d5f3ea46ef3d18faa355f21820de21c6c6b4f1d0693007a009a24"
+build: "919631cc6f342065a4759a3c344be524bd99b6606fa23765d42a358de35ba32c"
 mcp:
   name: aholo3d-cn
   transport: streamable-http
