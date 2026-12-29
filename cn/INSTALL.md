@@ -4,15 +4,15 @@
 
 ```yaml
 name: Aholo3D
-version: "1.2.5"
+version: "1.2.6"
 region: cn
 plugin_id: aholo3d-cn
-package: https://raw.githubusercontent.com/manycore-research/Aholo-Lux3D/72b88d36c2d60f89f872d86a4341da40027989d5/packages/1.2.5/cn/package.zip
-sha256: "7063a155f42b5156cba8edb0a2be27fe6b157086dd43ba3cbaed798d27cfcf7f"
+package: https://raw.githubusercontent.com/manycore-research/Aholo-Lux3D/4021e509a2df998b58740ba8134bc8a3ee28fab2/packages/1.2.6/cn/package.zip
+sha256: "0476543224c0d49355609eed9cbe068a01d291b60362b0fcfc33c73ead81dc72"
 skills:
   - skills/aholo3d-create/
   - skills/aholo3d-setup/
-build: "919631cc6f342065a4759a3c344be524bd99b6606fa23765d42a358de35ba32c"
+build: "e704a517ee232ab641454c5d0b12f3ebab7f321c4ff27dca5d595868b8599e6b"
 mcp:
   name: aholo3d-cn
   transport: streamable-http
@@ -25,7 +25,7 @@ mcp:
 
 读取宿主已有的 Skill 和 MCP 配置，按包含路径的完整地址识别连接。国内外使用相同的两个 Skill 名称。检查旧版 `aholo3d` 和其他插件提供的同名 `aholo3d-setup`。停用旧入口前说明影响并征得同意，备份到宿主不会加载的位置。不要删除其他插件的文件。遇到另一地区的安装、同名服务地址冲突、更新版本或本地修改时，先说明影响，征得同意后再替换。保留其他设置、用户文件和已有授权。
 
-复用匹配的组件。按组件安装时，分别核对两个 Skill 的 `references/installation.json` 中的构建标识及入口文件、展示配置和图标。即使版本号同为 1.2.5，也要核对两个构建标识是否匹配。先备份受影响文件。两个 Skill 都完整且匹配时跳过下载，只补缺失组件。
+复用匹配的组件。按组件安装时，分别核对两个 Skill 的 `references/installation.json` 中的构建标识及入口文件、展示配置和图标。即使版本号相同，也要核对两个构建标识是否匹配。先备份受影响文件。两个 Skill 都完整且匹配时跳过下载，只补缺失组件。
 
 ## 2. 选择一种方式安装
 
