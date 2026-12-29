@@ -4,15 +4,15 @@ Install the International edition for the current user and connect their account
 
 ```yaml
 name: Aholo3D
-version: "1.2.5"
+version: "1.2.6"
 region: international
 plugin_id: aholo3d-intl
-package: https://raw.githubusercontent.com/manycore-research/Aholo-Lux3D/72b88d36c2d60f89f872d86a4341da40027989d5/packages/1.2.5/intl/package.zip
-sha256: "239a114a88d495bdf2290cd8da9b5ae47364b72863fa7e401e886479f4e3740f"
+package: https://raw.githubusercontent.com/manycore-research/Aholo-Lux3D/4021e509a2df998b58740ba8134bc8a3ee28fab2/packages/1.2.6/intl/package.zip
+sha256: "a8f1fb47083fd7a03e9363968215ef8bd97f2adf307f96d999baa1dbe47b970f"
 skills:
   - skills/aholo3d-create/
   - skills/aholo3d-setup/
-build: "739abec99f722994fef3f0cab33578224863d0a5bbd5cd4f43d2b8736fba4ba4"
+build: "c3d337b9c7e235af8edb40a68706274affdbfb78984fe17b11e38386b7189980"
 mcp:
   name: aholo3d-intl
   transport: streamable-http
@@ -25,7 +25,7 @@ mcp:
 
 Use the host's existing Skill and MCP settings. Match the full endpoint, including the path. Both editions use the same two Skill names. Check for the old `aholo3d` Skill and a pre-existing `aholo3d-setup` from another plugin. Before retiring a legacy entry, explain the change and get permission. Keep it recoverable outside the host's discovery paths and never remove a different plugin's files. If another edition, a conflicting server name, a newer version or local edits are present, stop and ask before replacing anything. Preserve other settings, user files and existing authorization.
 
-Reuse matching components. For a component install, compare each Skill’s `references/installation.json` with the build above and check the entry point, UI metadata and icon. Both Skills must match this build, even on older 1.2.5 installations. Back up managed files before updating. Skip the download if both Skills are current and complete. Repair only missing components.
+Reuse matching components. For a component install, compare each Skill’s `references/installation.json` with the build above and check the entry point, UI metadata and icon. Both Skills must match this build, even when the version numbers match. Back up managed files before updating. Skip the download if both Skills are current and complete. Repair only missing components.
 
 ## 2. Install once
 
